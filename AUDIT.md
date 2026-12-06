@@ -2,6 +2,8 @@
 
 ## 2026-12-06 — Dependabot dependency review
 
+PR #274 updates cross-spawn to 7.1.2 in the lockfile.
+
 PR #271 pins actions/setup-node to upstream v7.2.0. PRs #272 and #273 update the development lockfile to Vite 8.4.1 and ESLint 10.16.0.
 
 ## 2026-11-30 — Dependabot dependency review
