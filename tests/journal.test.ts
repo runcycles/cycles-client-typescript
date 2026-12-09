@@ -454,7 +454,8 @@ describe("buildEventFallbackBody", () => {
     expect(metadata.run).toBe("abc");
     expect(metadata.recovered_reservation_id).toBe("rsv_9");
     expect(metadata.recovery_reason).toBe("commit_after_reservation_expired");
-    expect("overage_policy" in body).toBe(false);
+    // Explicit: an omitted policy inherits a REJECT budget/tenant setting (spec 0.1.25.19)
+    expect(body.overage_policy).toBe("ALLOW_IF_AVAILABLE");
   });
 
   it("omits metrics when absent and still adds recovery markers", () => {

@@ -2434,6 +2434,7 @@ describe("AsyncCyclesLifecycle", () => {
     expect(metadata.actual_source).toBe("estimate");
     expect(metadata.recovered_reservation_id).toBe("r-est-exp");
     expect(metadata.recovery_reason).toBe("commit_after_reservation_expired");
+    expect(eventBody.overage_policy).toBe("ALLOW_IF_AVAILABLE");
     debugSpy.mockRestore();
     warnSpy.mockRestore();
   });

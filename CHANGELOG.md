@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.4.4] - 2026-12-09
+
+### Fixed
+
+- **Expired-commit fallback events send `overage_policy: "ALLOW_IF_AVAILABLE"`.**
+  When a commit finds its reservation expired, `withCycles` and managed
+  streams record the spend with `POST /v1/events`. That body omitted the
+  policy, relying on the old spec default. Since cycles-protocol runtime
+  0.1.25.19 (cycles-server 0.1.25.64) an omitted policy inherits the budget's
+  `commit_overage_policy` or the tenant's `default_commit_overage_policy`, so a `REJECT` setting with insufficient
+  funds refused spend that had already happened. New fallback bodies now send
+  the policy explicitly.
+- Fallback events already journaled by 0.4.3 or earlier are replayed exactly
+  as stored. Adding the field to them could turn a same-key replay of an event
+  that already applied into `409 IDEMPOTENCY_MISMATCH`.
+
 ## [0.4.3] - 2026-08-06
 
 ### Fixed
