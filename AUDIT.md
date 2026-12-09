@@ -1,5 +1,13 @@
 # Cycles Protocol v0.1.25 — Client (TypeScript) Audit
 
+## 2026-12-09 — Fallback events send an explicit overage policy (0.4.4)
+
+**Problem.** `buildEventFallbackBody` omitted `overage_policy`, relying on the spec default `ALLOW_IF_AVAILABLE` ("never rejects"). cycles-protocol runtime 0.1.25.19 removed that schema default: an omitted policy now inherits the deepest budget's `commit_overage_policy`, then the tenant's `default_commit_overage_policy`. cycles-server 0.1.25.64 implements it, so against an inherited `REJECT` with insufficient funds the fallback event returned `409 BUDGET_EXCEEDED` and spend that had already happened went unrecorded.
+
+**Fix.** New fallback bodies, built for both `withCycles` and managed streams, set `overage_policy: "ALLOW_IF_AVAILABLE"`, matching cycles-spring-ai-starter 0.4.1. Journaled bodies are not rewritten on replay, because the event reuses the commit's idempotency key and a changed payload could return `IDEMPOTENCY_MISMATCH` for an event that already applied.
+
+**Verification.** The `buildEventFallbackBody` unit test and the `withCycles` expired-commit test assert the policy. Lint and typecheck clean; 494 tests pass; coverage lines 95.82% (gate 95%), unchanged from main.
+
 ## 2026-12-06 — Dependabot dependency review
 
 PR #274 updates cross-spawn to 7.1.2 in the lockfile.
