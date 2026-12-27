@@ -1,5 +1,11 @@
 # Cycles Protocol v0.1.25 — Client (TypeScript) Audit
 
+## 2026-12-27 — Vitest and semver security updates
+
+Vitest and its coverage provider move from 4.1.11 to 4.1.12, which updates `@vitest/mocker` past GHSA-qxg6-89mg-rqv8 and GHSA-xp26-3454-mjgp; their minimum is now `^4.1.12`. semver moves from 7.7.4 to 7.8.6 (GHSA-rfgr-cjwv-66j6).
+
+Development dependencies only; source, published runtime dependencies and YAML protocol behavior are unchanged. `npm audit` reports 0 vulnerabilities.
+
 ## 2026-12-09 — Fallback events send an explicit overage policy (0.4.4)
 
 **Problem.** `buildEventFallbackBody` omitted `overage_policy`, relying on the spec default `ALLOW_IF_AVAILABLE` ("never rejects"). cycles-protocol runtime 0.1.25.19 removed that schema default: an omitted policy now inherits the deepest budget's `commit_overage_policy`, then the tenant's `default_commit_overage_policy`. cycles-server 0.1.25.64 implements it, so against an inherited `REJECT` with insufficient funds the fallback event returned `409 BUDGET_EXCEEDED` and spend that had already happened went unrecorded.
